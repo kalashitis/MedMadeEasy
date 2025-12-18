@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MedMadeEasy</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f8;
+        }
+
+        header {
+            background-color: #2e8b57;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav span {
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px;
+            background-color: #dff5ea;
+        }
+
+        .section {
+            padding: 40px;
+            text-align: center;
+        }
+
+        select {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .medicines {
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: white;
+            width: 250px;
+            margin: 15px;
+            padding: 20px;
+            display: inline-block;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        .card span {
+            font-weight: bold;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .card button {
+            background-color: #2e8b57;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        footer {
+            background-color: #2e8b57;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <h1>💊 MedMadeEasy</h1>
+    <nav>
+        🛒 Cart: <span id="cartCount">0</span>
+    </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <h2>How are you feeling today?</h2>
+    <p>Select your symptom and we will recommend medicines</p>
+</section>
+
+<!-- ===== SYMPTOM SELECTION ===== -->
+<section class="section">
+    <h3>Select Symptom</h3>
+    <select onchange="showMedicines(this.value)">
+        <option value="">-- Choose --</option>
+        <option value="headache">Headache</option>
+        <option value="fever">Fever</option>
+        <option value="cold">Cold & Cough</option>
+        <option value="dizziness">Dizziness</option>
+        <option value="stomach">Stomach Pain</option>
+    </select>
+
+    <!-- Medicine Cards -->
+    <div class="medicines" id="medicineList"></div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p>© 2025 MedMadeEasy | Your Health, Our Priority</p>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    let cart = 0;
+
+    const medicineData = {
+        headache: [
+            { name: "Paracetamol", price: 30 },
+            { name: "Ibuprofen", price: 50 }
+        ],
+        fever: [
+            { name: "Paracetamol", price: 30 },
+            { name: "Crocin", price: 35 }
+        ],
+        cold: [
+            { name: "Cough Syrup", price: 60 },
+            { name: "Cetirizine", price: 25 }
+        ],
+        dizziness: [
+            { name: "Avomine", price: 40 },
+            { name: "Vertin", price: 55 }
+        ],
+        stomach: [
+            { name: "Digene", price: 30 },
+            { name: "Gelusil", price: 35 }
+        ]
+    };
+
+    function showMedicines(symptom) {
+        const list = document.getElementById("medicineList");
+        list.innerHTML = "";
+
+        if (symptom === "") return;
+
+        medicineData[symptom].forEach(med => {
+            list.innerHTML += `
+                <div class="card">
+                    <h3>${med.name}</h3>
+                    <p>Recommended for ${symptom}</p>
+                    <span>₹${med.price}</span>
+                    <button onclick="addToCart()">Add to Cart</button>
+                </div>
+            `;
+        });
+    }
+
+    function addToCart() {
+        cart++;
+        document.getElementById("cartCount").innerText = cart;
+        alert("Medicine added to cart!");
+    }
+</script>
+
+</body>
+</html>
